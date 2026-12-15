@@ -174,4 +174,3 @@ export function paintBackdrop(c,scene) {
   }
   for(const {y} of rows)plank(y+(id==='library'?22:29),id==='glasshouse'?'#6ea98a':'#cb865a',id==='glasshouse'?'#265661':'#502b3d')
 }
-
