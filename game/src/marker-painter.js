@@ -45,12 +45,13 @@ export function paintHintPulse(c,{cx,cy,r},age) {
   stroke(c,C.mint,5)
   c.restore()
 }
-export function paintCursorTwin(c,{x,y,panel}) {
+export function paintCursorTwin(c,{x,y,panel},magnified=false) {
   for(const side of ['left','right']){
     c.save();c.translate(PANEL[side+'X']+x,PANEL.y+y)
-    c.beginPath();c.arc(0,0,10,0,Math.PI*2)
+    c.beginPath()
+    if(!magnified)c.arc(0,0,10,0,Math.PI*2)
     for(let j=0;j<4;j++){
-      c.moveTo(0,5);c.lineTo(0,17);c.rotate(Math.PI/2)
+      c.moveTo(0,magnified?49:5);c.lineTo(0,magnified?66:17);c.rotate(Math.PI/2)
     }
     stroke(c,side===panel?'white':C.sky,2)
     c.restore()

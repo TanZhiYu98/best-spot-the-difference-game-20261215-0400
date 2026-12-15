@@ -54,7 +54,12 @@ function drawProp(c,p) {
     if(p.pattern==='stripes')repeat(4,t=>line(a,3,x-w,y-h+2*h*t,x+w,y-h+2*h*t))
     if(p.pattern==='dots')repeat(4,t=>repeat(3,u=>dot(x-w+w*2*u,y-h+2*h*t,2.25,a)))
   }
-  oval(3,16,16,5,'rgba(0,0,0,.22)',null)
+  const shadow='#00000038'
+  if(['shirt','scroll','seed-packet','book-stack'].includes(p.type)){
+    bar(-10,-13,27,37,shadow,4,null)
+  }else if(p.type==='sock'||p.type==='clothes-peg'){
+    bar(-10,-15,17,38,shadow,4,null)
+  }else oval(3,16,16,5,shadow,null)
   switch(p.type){
     case 'fish':
       poly(i,-8,0,-20,-13,-18,0,-20,13)
@@ -97,7 +102,7 @@ function drawProp(c,p) {
       repeat(n,t=>line(a,2.7,-10+20*t,8,-8+16*t,16))
       break
     case 'watering-can':
-      oval(-13,1,8,11,gold);oval(-13,1,5,7,a)
+      oval(-13,1,8,11,i);oval(-13,1,5,7,a)
       poly(i,-12,-8,6,-8,8,3,17,-13,21,-11,9,17,-12,17)
       line(k,4,14,-15,21,-10);bar(-14,-11,22,5,gold);oval(-3,5,6,6,a)
       break
@@ -173,7 +178,7 @@ function drawProp(c,p) {
       break
     case 'pigeon':
       line(k,2,-5,10,-5,18,-1,18,1,12,3,18,8,18)
-      poly(i,-12,12,-21,4,-4,6,0,-11,9,-17,16,-10,12,7,4,14)
+      poly(i,-12,12,-21,2,-4,6,0,-13,9,-20,17,-10,13,9,4,16)
       poly(gold,14,-12,21,-7,14,-5);eye(9,-10)
       poly(a,-17,6,-5,-2,7,2,2,8,-8,10)
       line(k,2,-9,3,-6,8,-2,2,1,7)
@@ -230,7 +235,7 @@ function drawProp(c,p) {
       })
       break
     case 'starfish':
-      poly(i,...rays(5-v,21,10,v?.7:-1.5))
+      poly(i,...rays(5-v,21,10,v?.22:-1.5))
       for(let j=0;j<10;j+=2)dot(rays(5,8,6,0)[j],rays(5,8,6,0)[j+1],2,a)
       break
     case 'anchor':

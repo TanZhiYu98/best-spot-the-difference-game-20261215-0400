@@ -55,7 +55,7 @@ export function runBalanceProbe(){
   check(rows.reduce((sum,r)=>sum+r.diffs,0)===342,'B1 total')
   return {rows,failures,summary}
 }
-if(import.meta.url===pathToFileURL(process.argv[1]).href){
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   const {summary,failures}=runBalanceProbe()
   console.log('Set | Diffs | '+Object.keys(weight).join('/')+' | Mean area | Difficulty | Pressure | CV | s/diff')
   for(const r of summary)console.log([r.id,r.diffs,r.hist,r.area.toFixed(1),r.difficulty.toFixed(2),

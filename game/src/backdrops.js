@@ -28,7 +28,7 @@ export function paintBackdrop(c,scene) {
     block(tone,0,y+2,616,10);block(cream,0,y,616,2)
     for(let x=9;x<616;x+=51)disc(edge,x,y+7,2)
   }
-  if(id==='rooftop' || id==='market'){
+  if(id==='rooftop'){
     sky(backdrop.skyInk,'#ffe4ae','#f69875','#995a80')
     disc('#fff7ce',backdrop.sunX,82,53)
     for(let j=0;j<16;j++){
@@ -47,7 +47,7 @@ export function paintBackdrop(c,scene) {
         for(let y=level-h+9;y<level;y+=13)block('#ffe0a880',x+6,y,8,6)
       }
     }
-    if(id==='rooftop'){
+    {
       for(let layer=0;layer<3;layer++){
         const top=rows[layer*2+1].y+20
         for(let x=-int(5,114);x<616;){
@@ -87,7 +87,29 @@ export function paintBackdrop(c,scene) {
           block('#75404b',x,knot-5,5,12);block('#ffe495',x,knot-5,3,10)
         }
       }
-      return
+    }
+    return
+  }
+  if(id==='market'){
+    sky(backdrop.skyInk,'#ffe4ae','#df9372')
+    disc('#fff8d1',backdrop.sunX,105,52)
+    for(let j=0;j<9;j++){
+      const x=int(0,600),y=int(40,175)
+      cut('#fff5dc',x-40,y,x-9,y-6,x,y-15,x+19,y-8,x+38,y)
+    }
+    cut('#569090',0,225,0,110,42,94,80,127,135,118,201,164,305,206,483,154,616,92,616,227)
+    block('#458e9d',0,218,616,302)
+    block('#317693',0,306,616,214)
+    for(let j=0;j<165;j++){
+      const x=int(0,616),y=int(218,520)
+      block(j%3?'#bbf9e578':'#23648b',x,y,int(6,64),int(1,3))
+    }
+    for(let j=0;j<4;j++){
+      const x=64+j*151+int(-14,22), y=398+int(-15,11)
+      cut('#363d60',x-40,y,x+42,y,x+27,y+11,x-20,y+11)
+      block(dark,x-1,y-46,3,46)
+      cut(cream,x-5,y-44,x-5,y-4,x-30,y-4)
+      cut(j%2?'#ff8165':'#f4be5f',x+5,y-38,x+5,y-4,x+31,y-4)
     }
     for(let x=0;x<616;x+=44) {
       const color=x%88?cream:'#d9514e'

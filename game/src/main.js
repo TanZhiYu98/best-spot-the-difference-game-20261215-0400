@@ -51,6 +51,7 @@ function start(spec=nextPuzzleSpec(app.mode,{...app.run,setIndex:app.cursor/6|0,
   app.hunt=createHunt({puzzle:app.puzzle,mode:app.mode,timeLeftS:app.run.time})
   app.hunt.score=app.run.score??0
   app.panels=renderPanelPair(app.puzzle)
+  app.magnified=null
   app.rng=createRandom(hashSeed(app.puzzle.scene.seed,'hints'))
   app.screen='hunt'
   app.result=app.hover=null
@@ -68,7 +69,8 @@ function finish() {
   app.screen=success?'clear':'timeUp'
   result.found=ledger(h)
   result.age=0
-  result.next=index>=36?'Finish expedition':'Next: '+SET_TIERS[index/6|0].name+' '+(index%6+1)+'/6'
+  result.next=index>=36?'Finish collection':'Next: '+SET_TIERS[index/6|0].name+' '+((index/6|0)+1)+'/6'
+  if(index<36 && ['expedition','zen'].includes(app.mode))result.nextScene=index%6+1
   if(app.mode==='expedition' && success)recordResult(app.progress,s,j,{stars:result.stars,timeS:h.elapsed})
   if(app.mode==='timeAttack'){
     result.next='Continue hunt'
@@ -130,7 +132,10 @@ function mapAction({type,name,vx,vy,dx,dy}) {
     if(canPlay(index)){
       app.hover=index
       if(type==='select'){app.cursor=index;start()}
-    }else if(type==='select')announce('Locked. Clear the preceding scene or four scenes in the preceding set.')
+    }else{
+      app.hover='locked'
+      if(type==='select')announce('Locked. Clear the preceding scene or four scenes in the preceding set.')
+    }
   }
 }
 function handle(action) {
@@ -157,6 +162,7 @@ function handle(action) {
   if(click||type==='pointer'){
     const spot=panelToScene(vx,vy)
     app.hover=vy>=712 && vy<=776?actions.find(a=>vx>=a.x && vx<=a.x+a.w)?.name:null
+    app.onPanel=Boolean(spot)
     if(spot)h.cursor=spot
     if(click)name=spot?'confirm':app.hover
   }
@@ -179,7 +185,8 @@ function handle(action) {
 }
 function processInput() {
   for(const action of input.takeActions())handle(action)
-  canvas.style.cursor=app.screen==='hunt' && !app.hover?'none':app.hover!=null?'pointer':'default'
+  canvas.style.cursor=app.screen==='hunt' && app.onPanel?'none':
+    app.hover==='locked'?'not-allowed':app.hover!=null?'pointer':'default'
 }
 function step() {
   if(app.screen==='hunt'){
@@ -205,8 +212,11 @@ function paintHunt() {
     if(miss)paintMissMark(c,miss.x,miss.y,age)
     c.restore()
   }
-  if(h.loupe.on)paintLoupe(c,app.panels,h.cursor.x,h.cursor.y)
-  paintCursorTwin(c,h.cursor)
+  if(h.loupe.on){
+    app.magnified??=renderPanelPair(app.puzzle,Math.max(3,devicePixelRatio))
+    paintLoupe(c,app.magnified,h.cursor.x,h.cursor.y)
+  }
+  paintCursorTwin(c,h.cursor,h.loupe.on)
   paintRemaining(c,remainingCount(h),h.diffs.length)
   paintLedger(c,found)
   paintActionBar(c,h,app.muted,app.hover)

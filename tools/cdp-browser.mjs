@@ -76,7 +76,8 @@ export async function openPage(url){
       throw Error('Timeout waiting for '+expr)
     },
     async screenshotJpeg(quality){
-      return Buffer.from((await send('Page.captureScreenshot',{format:'jpeg',quality})).data,'base64')
+      const expression="document.getElementById('game').toDataURL('image/jpeg',"+quality/100+").split(',')[1]"
+      return Buffer.from(await evaluate(expression),'base64')
     },
     async close(){socket.close();await fetch(origin+'/json/close/'+target.id)}
   }

@@ -10,7 +10,7 @@ export function paintTitle(c,app) {
   paperLogo(c,84,84,2.25)
   for(const [j,letter] of [...'Paper Twins'].entries()){
     c.save()
-    c.translate(200+[0,49,94,143,187,221,240,288,350,372,421][j],80)
+    c.translate(200+[0,49,94,143,187,221,251,303,347,380,428][j],80)
     c.rotate([-.06,.03,-.025,.06][j%4])
     text(c,letter,2,6,78,C.ink,'center',900)
     text(c,letter,0,0,78,j%2?C.paper:C.gold,'center',900)
@@ -31,7 +31,8 @@ export function paintTitle(c,app) {
   }
   paintSetMap(c,app.progress,app.cursor,app.mode,app.hover)
   box(c,48,721,1180,2,1,C.line)
-  text(c,'Compare both prints. Click a difference on either side.',51,756,18,C.paper)
+  text(c,app.hover==='locked'?'Clear the previous scene, or four scenes to open the next set.':
+    'Compare both prints. Click a difference on either side.',51,756,18,C.paper)
   text(c,'Arrows to move    ·    Enter to play    ·    M for sound',1226,756,17,C.muted,'right')
 }
 const thumbs=[]
@@ -86,7 +87,8 @@ export function paintSceneClear(c,result,panels) {
   text(c,'+'+result.timeBonus,712,682,36,C.mint,'center')
   box(c,833,608,314,64,16,C.gold)
   text(c,result.next,990,641,21,C.ink,'center',700,290)
-  text(c,'N  Continue      Esc  Menu',990,710,17,C.paper,'center')
+  const action=result.nextScene?'N  Play scene '+result.nextScene:'N  Continue'
+  text(c,action+'      Esc  Menu',990,710,17,C.paper,'center')
 }
 export function paintTimeUp(c,app) {
   dialog(c,"Time’s up",app.hunt.found.length+' found   ·   '+app.result.score+' points','Retry')
