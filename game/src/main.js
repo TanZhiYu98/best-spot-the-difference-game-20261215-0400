@@ -69,8 +69,11 @@ function finish() {
   app.screen=success?'clear':'timeUp'
   result.found=ledger(h)
   result.age=0
-  result.next=index>=36?'Finish collection':'Next: '+SET_TIERS[index/6|0].name+' '+((index/6|0)+1)+'/6'
-  if(index<36 && ['expedition','zen'].includes(app.mode))result.nextScene=index%6+1
+  result.next='Finish collection'
+  if(index<36 && ['expedition','zen'].includes(app.mode)){
+    result.nextScene=index%6+1
+    result.next=SET_TIERS[index/6|0].name+' · Scene '+result.nextScene
+  }
   if(app.mode==='expedition' && success)recordResult(app.progress,s,j,{stars:result.stars,timeS:h.elapsed})
   if(app.mode==='timeAttack'){
     result.next='Continue hunt'
@@ -92,7 +95,8 @@ function continueGame() {
     else start()
   }else if(app.mode==='timeAttack'){
     app.run.n++
-    app.run.score=app.result.score
+    // The clear total values the remaining clock. Carry those seconds only as time.
+    app.run.score=app.hunt.score
     app.run.time=app.hunt.timeLeft
     start()
   }else if(app.mode==='daily'||app.cursor===35)menu()
@@ -150,9 +154,11 @@ function handle(action) {
   if(name==='loupeRelease'){app.hold=false;h.loupe.on=app.toggle}
   if(app.screen!=='hunt'){
     const clear=app.screen==='clear'
-    if(name==='menu'||(name==='pause' && app.screen!=='pause')||
-       (click && (clear?vy>680:vx>=650 && vx<866 && vy>=430 && vy<496)))return menu()
-    const button=clear?vx>=833 && vx<=1147 && vy>=608 && vy<=672:vx>=413 && vx<629 && vy>=430 && vy<496
+    const shortcuts=clear && vy>=688 && vy<=732
+    const menuButton=clear?shortcuts && vx>=1028 && vx<=1132:vx>=650 && vx<866 && vy>=430 && vy<496
+    if(name==='menu'||(name==='pause' && app.screen!=='pause')||click && menuButton)return menu()
+    const button=clear?(vx>=833 && vx<=1147 && vy>=608 && vy<=672) ||
+      (shortcuts && vx>=848 && vx<=1012):vx>=413 && vx<629 && vy>=430 && vy<496
     if(name==='confirm'||name==='next'||name==='pause'||click && button){
       if(app.screen==='pause')app.screen='hunt'
       else continueGame()

@@ -88,7 +88,8 @@ export function paintSceneClear(c,result,panels) {
   box(c,833,608,314,64,16,C.gold)
   text(c,result.next,990,641,21,C.ink,'center',700,290)
   const action=result.nextScene?'N  Play scene '+result.nextScene:'N  Continue'
-  text(c,action+'      Esc  Menu',990,710,17,C.paper,'center')
+  text(c,action,930,710,17,C.paper,'center')
+  text(c,'Esc  Menu',1080,710,17,C.paper,'center')
 }
 export function paintTimeUp(c,app) {
   dialog(c,"Time’s up",app.hunt.found.length+' found   ·   '+app.result.score+' points','Retry')

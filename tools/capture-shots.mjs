@@ -13,7 +13,7 @@ function checkState(name,s){
       return s.sceneId==='S6-4' && s.remaining===3 && s.found.length===9 && s.loupe.on && s.timeLeft===12 && s.misses===2
     case '4-clear.jpg':
       return s.sceneId==='S5-3' && s.screen==='clear' && s.found.length===11 && s.stars===3 &&
-        s.score>0 && s.next==='Next: Night Aquarium 5/6'
+        s.score>0 && s.next==='Night Aquarium · Scene 4'
   }
 }
 function verifyJpeg(bytes){
