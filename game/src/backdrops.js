@@ -54,17 +54,26 @@ export function paintBackdrop(c,scene) {
           const w=int(112,160), face=pick(rng,['#e78364','#ebaa6e','#6e8fa6','#d46d67','#c58686'])
           const trim=['#96516a','#684867','#423960'][layer]
           block(face,x,top,w,160);block(shade,x+w*.74,top,w*.26,160)
-          for(let y=top+29;y<top+142;y+=50)for(let j=15;j<w-22;j+=36){
+          const spacing=int(38,49),lit=pick(rng,['#ffd89a','#796286','#f8b378'])
+          for(let y=top+29;y<top+142;y+=50)for(let j=15;j<w-22;j+=spacing){
             block(trim,x+j-2,y-3,24,36)
-            block(pick(rng,['#ffd89a','#655275','#f8b378']),x+j,y,19,29)
+            block(lit,x+j,y,19,29)
             block(trim,x+j+8,y,3,30);block(trim,x+j,y+9,20,3)
             block(cream,x+j-4,y+29,28,3)
+            if(rng()<.26){
+              block('#904353',x+j-4,y+22,27,8)
+              for(let u=-2;u<23;u+=5){
+                disc('#29635c',x+j+u,y+19,5)
+                disc(u%2?'#ffd449':'#ff7567',x+j+u,y+16,2.5)
+              }
+            }
           }
           block(trim,x+9,top-27,18,30);block(trim,x+6,top-31,24,6)
           block(trim,x,top-3,w,20);block('#ffce95',x,top-3,w,3)
           for(let u=x+3;u<x+w-4;u+=12)block('#ffffff45',u,top+4,8,4)
           x+=w
         }
+        block('#ffe7c92c',0,top+18,616,128)
       }
       for(const {kind,y} of rows)if(kind==='line'){
         for(const x of [5,602]){

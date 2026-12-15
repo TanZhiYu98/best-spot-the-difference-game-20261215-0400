@@ -85,8 +85,8 @@ function drawProp(c,p) {
       line(a,3,-11,1,-7,-3,0,-5);dot(10,6,1.4,k)
       break
     case 'price-flag':
-      bar(-17,-20,4,40,gold);poly(i,-13,-19,20,-19,12,-6,20,6,-13,6)
-      oval(0,-7,7,7,a);line(k,2,-3,-5,3,-9)
+      bar(-19,-20,4,40,gold);poly(i,-15,-20,20,-20,13,-5,20,11,-15,11)
+      oval(0,-5,8,8,a);line(k,2,-3,-3,3,-7)
       break
     case 'potted-plant':
       repeat(n,t=>{
@@ -94,7 +94,7 @@ function drawProp(c,p) {
         line(k,2,0,6,x,y);oval(x,y,5,6,t>.5?leaf:i)
       })
       poly(i,-14,3,14,3,10,19,-10,19);bar(-16,0,32,6,gold)
-      line(a,2,-6,12,6,12)
+      repeat(n,t=>line(a,2.7,-10+20*t,8,-8+16*t,16))
       break
     case 'watering-can':
       oval(-13,1,8,11,gold);oval(-13,1,5,7,a)
@@ -131,7 +131,13 @@ function drawProp(c,p) {
       if(chain)line(k,4,-4,-9,0,-19,16,-18,19,-8,13,16,20,19)
       const x=chain?-5:0, r=chain?15:20
       oval(x,1,r,r,i);oval(x,1,r-5,r-5,a)
-      if(!chain)print(0,1,10,10)
+      if(!chain && p.pattern!=='plain'){
+        repeat(13,t=>{
+          const x=Math.cos(t*2*Math.PI),y=Math.sin(t*2*Math.PI)
+          if(p.pattern==='dots')dot(x*15,1+y*15,3,k)
+          else line(k,3,10*x,1+10*y,18*x,1+18*y)
+        })
+      }
       line(k,3,x-7,-4,x,1,x+(v?-4:4),v?9:-9)
       dot(x,1,2.3,red)
       break
@@ -152,7 +158,11 @@ function drawProp(c,p) {
     case 'shirt':
       poly(i,-20,-13,-9,-19,10,-19,21,-12,18,-2,13,-4,14,20,-14,20,-13,-4,-18,-2)
       if(p.pattern==='stripes')repeat(n,t=>line(a,3,-12,-9+t*25,12,-9+t*25))
-      else print(0,3,10,11)
+      else print(0,3,10,12)
+      for(const s of [-1,1]){
+        if(p.pattern==='stripes')line(a,3,14*s,-10,18*s,-8)
+        if(p.pattern==='dots')dot(16*s,-12,2.5,a)
+      }
       poly(a,-8,-19,8,-19,4,-13,-4,-13)
       line(k,1,-12,17,12,17)
       break
@@ -170,8 +180,13 @@ function drawProp(c,p) {
       break
     case 'antenna':
       line(k,4,0,-20,0,20)
-      repeat(n,t=>line(i,4,-16,-18+29*t,16,-12+29*t))
-      bar(-7,14,14,6,k)
+      repeat(n,t=>{
+        const y=-18+31*t+(n%2?2:-1)
+        line(k,5,-18,y,18,y+3)
+        line(i,3,-18,y,18,y+3)
+        dot(-18,y,2.4,a)
+      })
+      bar(-7,16,14,5,k)
       break
     case 'clothes-peg':
       poly(i,-11,-18,0,-20,10,18,2,19,-3,10,-6,19,-13,18)
@@ -184,7 +199,16 @@ function drawProp(c,p) {
       break
     case 'angelfish':
       poly(i,-19,-13,-8,-8,9,-21,8,-12,20,0,8,12,9,21,-8,8,-19,13)
-      print(-3,0,9,8);eye(11,-2);poly(gold,-10,-4,0,0,-10,5)
+      print(-3,0,9,8)
+      for(const s of [-1,1]){
+        if(p.pattern==='dots'){
+          dot(6,14*s,2.4,a);dot(-16,9*s,2.3,a);dot(15,2*s,2,a)
+        }
+        if(p.pattern==='stripes'){
+          line(a,3,-16,10*s,-16,3*s);line(a,3,6,15*s,4,8*s);line(a,3,15,3*s,15,0)
+        }
+      }
+      eye(11,-2);poly(gold,-10,-4,0,0,-10,5)
       break
     case 'jellyfish':
       repeat(n,t=>line(i,4,-15+30*t,-2,-12+t*30,8,-16+30*t,18))
@@ -218,7 +242,8 @@ function drawProp(c,p) {
         const x=j%2?-19:-15
         bar(x,-19+32*t,34,7,j%2?i:gold)
         line(k,2,x+6,-18+32*t,x+6,-13+32*t)
-        line(white,2,x+13,-16+t*32,x+27,-16+t*32)
+        if(p.pattern==='stripes')line(white,3,x+2,-16+t*32,x+31,-16+t*32)
+        if(p.pattern==='dots')repeat(5,u=>dot(x+3+28*u,-16+t*32,2,white))
       })
       break
     case 'candle':
@@ -228,8 +253,8 @@ function drawProp(c,p) {
     case 'globe':
       bar(-12,15,24,6,gold);line(k,4,0,2,0,16)
       oval(0,-3,17,17,i)
-      if(v)poly(a,-14,-10,-3,-17,2,-5,-4,10,-9,3)
-      else poly(a,13,-10,2,-17,-1,-5,6,10,10,2)
+      if(v)poly(a,-16,-8,-4,-19,2,-5,-2,12,-11,7)
+      else poly(a,16,-8,4,-19,-2,-5,2,12,11,7)
       line(gold,2,-17,3,17,-9)
       break
     case 'mug':
@@ -243,6 +268,8 @@ function drawProp(c,p) {
         oval(s*8,-5,8,9,a)
         if(v)line(k,3,s*8-4,-6,s*8,-3,s*8+4,-6)
         else eye(s*8,-5)
+        if(v)poly(a,17*s,-14,6*s,-18,10*s,-11,18*s,-6)
+        poly(v?a:gold,16*s,1,(v?10:20)*s,6,12*s,15,8*s,11)
         line(gold,4,s*8-3,18,s*8+3,18)
       }
       poly(gold,-4,2,4,2,0,8)

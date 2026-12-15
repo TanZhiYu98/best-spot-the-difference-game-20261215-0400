@@ -47,6 +47,7 @@ function candidate(scene,p,kind,rng,bounds) {
       after={flip:!p.flip}
       break
     case 'recolor':
+      if(['basket','tulip','screwdriver','clothes-peg','sock','chimney-pot','book-stack','candle','scroll','trowel','pocket-watch'].includes(p.type))return
       after={ink:nearHueSwap(p.ink,tier.hueMinDeg,tier.hueMinDeg+40,rng)}
       break
     case 'scale':
@@ -60,14 +61,14 @@ function candidate(scene,p,kind,rng,bounds) {
       break
     }
     case 'count': {
-      if(!t.countRange || p.type==='shirt' && p.pattern!=='stripes')return
+      if(!t.countRange || ['spring','shirt','jellyfish','coral'].includes(p.type))return
       const delta=scene.setIndex<2?2:1
       after={count:p.count+(p.count>=5?-delta:delta)}
       fraction=.19*delta
       break
     }
     case 'pattern':
-      if(!t.patternable)return
+      if(!t.patternable || ['sock','chimney-pot','mug'].includes(p.type))return
       after={pattern:{plain:'stripes',stripes:'dots',dots:'plain'}[p.pattern]}
       fraction=.3
       break
